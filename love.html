@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>سورپرایز بابایی</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; background:#0e0e12; color:#fff; font-family:Arial,sans-serif; }
+    .login-box { max-width:400px; margin:20vh auto; text-align:center; }
+    input,button { padding:10px; border-radius:10px; border:none; margin:8px 0; width:80%; font-size:16px; }
+    input { background:#14141a; color:#fff; border:1px solid #2a2a33; }
+    button { background:#ff4fa3; color:#fff; cursor:pointer; }
+    #msg { color:#f9a; }
+    .hidden { display:none; }
+    .intro-img { width:180px; border-radius:16px; box-shadow:0 10px 30px rgba(255,79,163,.3); opacity:0; transform:scale(.1); transition:transform 3s ease,opacity 3s ease; margin:20px auto; display:block; }
+    .menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:12px; padding:20px; }
+    .card { background:#15151b; border:1px solid #2a2a33; border-radius:14px; padding:14px; text-align:center; text-decoration:none; color:#fff; transition:.2s ease; font-size:14px; }
+    .card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(187,134,252,.3); border-color:#bb86fc; }
+    .section { max-width:800px; margin:0 auto 24px; padding:20px; }
+    #play { padding:12px 16px; border-radius:12px; background:#bb86fc; color:#0e0e12; font-weight:bold; cursor:pointer; margin:20px auto; display:block; }
+    #wishForm { display:grid; gap:10px; max-width:500px; margin:0 auto; }
+    #wishForm input,#wishForm textarea { padding:12px; border-radius:10px; border:1px solid #2a2a33; background:#14141a; color:#fff; font-size:14px; }
+    #wishForm button { background:#ff4fa3; color:#fff; cursor:pointer; }
+    #wishMsg { color:#bb86fc; font-size:14px; }
+    #wishList div { padding:10px; border-radius:10px; background:#15151b; border:1px solid #2a2a33; margin-top:8px; font-size:14px; }
+    img.gallery { width:100%; border-radius:12px; box-shadow:0 6px 20px rgba(187,134,252,.18); margin-bottom:12px; }
+    .quote { padding:12px; border-radius:12px; background:#15151b; border:1px solid #2a2a33; margin-bottom:8px; font-size:14px; }
+  </style>
+</head>
+<body>
+  <!-- صفحه ورود -->
+  <div id="login" class="login-box">
+    <h1>رمز ورود: تاریخ تولد دختر بابایی</h1>
+    <input id="pass" type="password" placeholder="مثلاً: 1388/12/06">
+    <button id="enter">ورود</button>
+    <p id="msg"></p>
+  </div>
+
+  <!-- صفحه اصلی -->
+  <div id="main" class="hidden">
+    <img src="hand.jpg" class="intro-img" alt="دست‌های ما">
+    <div class="menu">
+      <a href="#photos" class="card">📸 عکس‌های جوجو بابایی</a>
+      <a href="#quotes" class="card">💌 جمله‌های بابایی</a>
+      <a href="#wishes" class="card">📝 خواسته‌های دختر بابایی</a>
+    </div>
+    <button id="play">🎵 پخش آهنگ بابایی</button>
+    <audio id="song" src="song.mp3"></audio>
+
+    <section id="photos" class="section hidden">
+      <h2>گالری عکس‌ها</h2>
+      <div id="photoGrid"></div>
+    </section>
+
+    <section id="quotes" class="section hidden">
+      <h2>جمله‌های بابایی</h2>
+      <div id="quoteGrid"></div>
+    </section>
+
+    <section id="wishes" class="section hidden">
+      <h2>خواسته‌های دختر بابایی</h2>
+      <form id="wishForm">
+        <input type="text" id="wishName" placeholder="اسم کوچولو">
+        <textarea id="wishText" placeholder="خواسته‌ات رو بنویس..."></textarea>
+        <button type="submit">ثبت</button>
+        <p id="wishMsg"></p>
+      </form>
+      <div id="wishList"></div>
+    </section>
+  </div>
+
+  <script>
+    // رمز واقعی
+    const SECRET = "1388/12/06";
+
+    document.getElementById("enter").addEventListener("click", () => {
+      const val = document.getElementById("pass").value.trim();
+      if (val === SECRET) {
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("main").classList.remove("hidden");
+        setTimeout(() => {
+          const img = document.querySelector(".intro-img");
+          img.style.opacity = "1";
+          img.style.transform = "scale(1)";
+          setTimeout(() => img.style.opacity = "0", 4000);
+        }, 500);
+      } else {
+        document.getElementById("msg").textContent = "رمز اشتباهه! دوباره امتحان کن کوچولو ❤️";
+      }
+    });
+
+    document.getElementById("play").addEventListener("click", () => {
+      document.getElementById("song").play();
+    });
+
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("click", e => {
+        e.preventDefault();
+        document.querySelectorAll(".section").forEach(s => s.classList.add("hidden"));
+        const target = card.getAttribute("href").replace("#", "");
+        document.getElementById(target).classList.remove("hidden");
+      });
+    });
+
+    ["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg","photo6.jpg"].forEach(name => {
+      const el = document.createElement("img");
+      el.src = name;
+      el.className = "gallery";
+      document.getElementById("photoGrid").appendChild(el);
+    });
+
+    ["تو خاص‌ترین دلیل لبخند منی ❤️","هر روز با تو یه شعر تازه‌ست ✨","دختر بابایی یعنی همه‌ی دنیا","با تو همه‌چی قشنگ‌تره","تو قلب منی، همیشه","بابایی همیشه کنارت می‌مونه"].forEach(txt => {
+      const el = document.createElement("div");
+      el.className = "quote";
+      el.textContent = txt;
+      document.getElementById("quoteGrid").appendChild(el);
+    });
+
+    const form = document.getElementById("wishForm");
+    const wishList = document.getElementById("wishList");
+    const wishMsg = document.getElementById("wishMsg");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("wishName").value;
+      const text = document.getElementById("wishText").value;
+      if (!name || !text) {
+        wishMsg.textContent = "پر کن کوچولو ❤️";
+        return;
+      }
+      const wishes = JSON.parse(localStorage.getItem("wishes") || "[]");
+      wishes.push({ name, text, date: new Date().toLocaleString("fa-IR") });
+      localStorage.setItem("wishes", JSON.stringify(wishes));
+      wishMsg.textContent = "ثبت شد ❤️";
+      loadWishes();
+    });
+
+    function loadWishes() {
+      const wishes = JSON.parse(localStorage.getItem("wishes") || "[]");
+      wishList.innerHTML = "";
+      wishes.forEach(w => {
+        const el = document.createElement("div");
+        el.textContent = `${w.name}: ${w.text} (${w.date})`;
+        wishList.appendChild(el);
+      });
+    }
+    loadWishes();
+  </script>
+</body>
+</html>
